@@ -1,0 +1,18 @@
+name: Diagnóstico Cencosud
+on:
+  push:
+    branches: [diag-cen]
+permissions:
+  contents: write
+jobs:
+  d:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q playwright==1.47.0
+      - run: python3 scraper/diag_cen.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+          git add -f diag && git commit -m "diag cen" && git push
