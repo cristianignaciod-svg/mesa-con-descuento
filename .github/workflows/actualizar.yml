@@ -43,6 +43,15 @@ jobs:
           python3 scraper/extraer.py 2>&1 | tee scraper/crudo/_log.txt
         continue-on-error: true
 
+      - name: Aplicar cambios de la página que esperan esta actualización (carpeta pendiente/)
+        if: steps.decidir.outputs.seguir == '1'
+        run: |
+          if [ -d pendiente ]; then
+            cp -r pendiente/. .
+            git rm -rq pendiente
+            git add index.html logos
+          fi
+
       - name: Construir datos.json
         if: steps.decidir.outputs.seguir == '1'
         run: python3 scraper/construir.py
@@ -52,7 +61,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
-          git add datos.json scraper/reporte.json
+          git add datos.json scraper/reporte.json index.html logos
           if [ "${GITHUB_REF_NAME}" = "prueba" ]; then git add -f scraper/crudo; fi
           git commit -m "Datos $(TZ=America/Santiago date +%F)" || { echo "Sin cambios"; exit 0; }
           for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 10; done

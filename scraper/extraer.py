@@ -93,6 +93,9 @@ const pre=t.slice(0,a).split('\n').map(s=>s.trim()).filter(Boolean).slice(-4).jo
 const cards=[pre,...t.slice(a).replace(/\s*\n\s*/g,'|').split('Conoce más').map(s=>s.replace(/^\||\|$/g,'')).filter(Boolean)];
 return {cards,ms};}""")
 
+JS["cen"] = ("https://www.tarjetacencosud.cl/publico/beneficios/landing/la-ruta-del-sabor", r"""async()=>{
+return [...document.querySelectorAll('.grilla_item')].map(g=>({n:(g.querySelector('.tit')||{}).textContent?.trim()||'',pct:(g.querySelector('.desc')||{}).textContent?.replace(/\s+/g,' ').trim()||'',li:[...g.querySelectorAll('li')].map(l=>l.textContent.replace(/\s+/g,' ').trim()),legal:((g.querySelector('p.legal')||{}).textContent||'').replace(/\s+/g,' ').trim(),href:(g.querySelector('a')||{}).href||''}));}""")
+
 JS["bci"] = ("https://www.bci.cl/beneficios/beneficios-del-mes", r"""async()=>{
 return [...document.querySelectorAll('table.vp-tabla--rest tr.vp-item')].map(r=>({day:r.dataset.day||'',card:r.dataset.card||'',com:r.dataset.comuna||'',pct:r.dataset.pct||'',name:r.dataset.name||'',cond:(r.querySelector('.vp-c-cond')||{}).innerText||'',vig:(r.querySelector('.vp-c-vig')||{}).innerText||'',dia:(r.querySelector('.vp-c-dia')||{}).innerText||'',href:(r.querySelector('a')||{}).href||''}));}""")
 

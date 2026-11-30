@@ -11,7 +11,7 @@ MES_ANO = f"{MESES[hoy.month-1]} {hoy.year}"
 SITIO = "https://mesa-con-descuento.netlify.app"
 CIUDADES = ["Puerto Varas", "Puerto Montt"]
 COLOR = {"Banco de Chile":"#1f4e8c","Santander":"#e3001b","Scotiabank":"#ec111a","BancoEstado":"#f39200","BICE":"#2a7ab0","Ripley":"#5c2d91",
-         "Banco Falabella":"#2c8a3a","BCI":"#f7a600","Security":"#6b2c91","Itaú":"#ec7000","Tarjeta Vecino Coyhaique":"#0f766e"}
+         "Banco Falabella":"#2c8a3a","BCI":"#f7a600","Security":"#6b2c91","Itaú":"#ec7000","Tarjeta Vecino Coyhaique":"#0f766e","Cencosud Scotiabank":"#f26a21"}
 DOW = ["lun","mar","mie","jue","vie","sab","dom"]
 e = html.escape
 

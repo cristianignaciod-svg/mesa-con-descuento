@@ -316,6 +316,44 @@ def bancoestado():
                 condiciones="Presencial; solicita el descuento al pagar. No incluye propina. Sujeto a presupuesto disponible.", fuente=URL)
 
 
+# ---------- Tarjeta Cencosud Scotiabank (La Ruta del Sabor)
+CEN_LUGAR = {"cenco costanera": "Providencia", "costanera": "Providencia", "mirador del alto": "Las Condes", "mirador alto las condes": "Las Condes",
+             "cenco alto las condes": "Las Condes", "alto las condes": "Las Condes", "cenco florida": "La Florida", "portal la dehesa": "Lo Barnechea",
+             "la dehesa": "Lo Barnechea", "parque arauco": "Las Condes", "mut": "Las Condes", "borde rio": "Vitacura", "renaca": "Viña del Mar"}
+CEN_NOMBRE = {"chilis": "Chili's", "pf chang s": "PF Chang's", "kuntsmann": "Kunstmann", "kechua nunoa": "Kechua", "kechua borde rio": "Kechua",
+              "la parrilla del guaton jerez": "La Parrilla del Guatón Jerez", "wayna cevicheria": "Wayna Cevichería", "jeronimo": "Jerónimo", "anima": "Ánima", "pristino": "Prístino"}
+def cencosud():
+    URL = "https://www.tarjetacencosud.cl/publico/beneficios/landing/la-ruta-del-sabor"
+    for g in (raw('cen') or []):
+        m = re.match(r'(\d+)\s*%', g.get('pct', ''))
+        if not m or len(g.get('li', [])) < 2: continue
+        pct = int(m.group(1)); lugar, dtxt = g['li'][0], g['li'][1]
+        name = CEN_NOMBRE.get(nz(g['n']), g['n'].strip())
+        legal = g.get('legal', '')
+        dias = parse_days(dtxt) or parse_days(legal)
+        if not dias: continue
+        tm = re.search(r'tope de \$\s?([\d.]+)', legal)
+        tope = "$" + tm.group(1).rstrip('.') if tm else "—"
+        vm = re.search(r'hasta (?:el )?(\d{1,2}) de (\w+) (?:de |del )?(\d{4})', legal, re.I)
+        vence = f"{vm.group(3)}-{comun.MES[nz(vm.group(2))]:02d}-{int(vm.group(1)):02d}" if vm and nz(vm.group(2)) in comun.MES else None
+        black = 'Black' in legal
+        hm = re.search(r'(\d{1,2})(?::00)?\s*a\s*(\d{1,2})\s*hrs', dtxt + ' ' + legal)
+        cond = "Presencial; pide el descuento al pagar. No incluye propina, happy hour, menú del día ni otras promociones."
+        if hm: cond = f"Solo de {hm.group(1)}:00 a {hm.group(2)}:00 hrs. " + cond
+        if black and 'cortes' in legal.lower(): cond += " Incluye hasta 2 tragos de cortesía por tarjeta (según disponibilidad)."
+        coms = []
+        for parte in re.split(r',|\s+y\s+|\s+-\s+', lugar):
+            k = nz(parte)
+            if not k: continue
+            com = CEN_LUGAR.get(k)
+            cm = CMAP.get(nz(com)) if com else cm_exact(parte)
+            if cm and cm not in coms: coms.append(cm)
+        for cm in coms:
+            mall = lugar if re.search(r'cenco|mirador|portal|parque arauco|borde|mut', lugar, re.I) and len(coms) == 1 else cm[0]
+            add(cm[0], cm[1], restaurante=name, direccion=mall, categoria=cat_of(name), dias=dias, banco="Cencosud Scotiabank",
+                tarjetas="Solo Tarjeta Cencosud Scotiabank Mastercard Black" if black else "Tarjeta Cencosud Scotiabank Mastercard",
+                dcto=pct, tope=tope, vence=vence, condiciones=cond, fuente=URL)
+
 # ---------- Limpieza final (nombres y textos)
 MENORES = {"de", "del", "la", "las", "el", "los", "y", "by", "en", "a", "al", "di", "da", "e"}
 def titulo(n):
@@ -351,13 +389,13 @@ def limpiar(it):
     it['restaurante'] = titulo(n)
     return it
 
-BANCOS = ["Banco de Chile", "BCI", "Santander", "Scotiabank", "Banco Falabella", "Security", "Ripley", "Itaú", "BICE", "BancoEstado"]
+BANCOS = ["Banco de Chile", "BCI", "Santander", "Scotiabank", "Banco Falabella", "Security", "Ripley", "Itaú", "BICE", "BancoEstado", "Cencosud Scotiabank"]
 
 def main():
     prev_path = os.path.join(BASE, "datos.json")
     prev = json.load(open(prev_path))
     prev_items = [dict(ciudad=c['ciudad'], region=c['region'], **i) for c in prev['ciudades'] for i in c['items']]
-    for fn in (antiguos, bci, itau, bice, bancoestado):
+    for fn in (antiguos, bci, itau, bice, bancoestado, cencosud):
         try: fn()
         except Exception as e:
             import traceback; traceback.print_exc()
