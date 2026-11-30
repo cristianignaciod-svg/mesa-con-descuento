@@ -11,7 +11,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: pip install -q playwright==1.47.0
-      - run: python3 scraper/diag_cen.py
+      - run: python3 scraper/diag_logo.py
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
