@@ -169,7 +169,7 @@ footer .wrap{padding-block:0 32px;color:var(--muted);font-size:12px}
 
 <script>
 const fechaDe=k=>{const order=["lun","mar","mie","jue","vie","sab","dom"];const t=new Date();const td=(t.getDay()+6)%7;const add=(order.indexOf(k)-td+7)%7;const d=new Date(t.getFullYear(),t.getMonth(),t.getDate()+add);return d.getDate()+"<span class=\"mm\"> "+["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"][d.getMonth()]+"</span>"};
-const LOGO={"Banco de Chile":"banco-de-chile","BCI":"bci","Santander":"santander","Scotiabank":"scotiabank","Banco Falabella":"banco-falabella","Security":"security","Ripley":"ripley","Itaú":"itau","BICE":"bice","BancoEstado":"bancoestado"};
+const LOGO={"Banco de Chile":"banco-de-chile","BCI":"bci","Santander":"santander","Scotiabank":"scotiabank","Banco Falabella":"banco-falabella","Security":"security","Ripley":"ripley","Itaú":"itau","BICE":"bice","BancoEstado":"bancoestado","Cencosud Scotiabank":"cencosud-scotiabank"};
 const logo=b=>LOGO[b]?`<span class="blogo${b==="Itaú"?" sq":""}"><img src="logos/${LOGO[b]}.png" alt="${esc(b)}" loading="lazy" decoding="async"></span>`:`<span class="blogo txt" style="--bkc:#0f766e">${esc(b.split(" ").map(w=>w[0]).join("").slice(0,3).toUpperCase())}</span>`;
 const DAYS=[["lun","Lun","Lunes"],["mar","Mar","Martes"],["mie","Mié","Miércoles"],["jue","Jue","Jueves"],["vie","Vie","Viernes"],["sab","Sáb","Sábado"],["dom","Dom","Domingo"]];
 const TODAY=["dom","lun","mar","mie","jue","vie","sab"][new Date().getDay()];
@@ -243,7 +243,7 @@ function render(){
 function renderStamp(){
   if(!meta){return}
   $("stamp").innerHTML=`Actualizado <b>${fmtDate(meta.actualizado)}</b><br>Próxima revisión <b>${fmtDate(meta.proxima)}</b><br>${esc(meta.calendario||"")}`;
-  if(meta.bancos)$("foot").textContent=`Bancos revisados: ${meta.bancos.join(", ")}. Los beneficios pueden cambiar; pide el descuento antes de pagar y confírmalo en la app de tu banco. Logos: marcas de cada banco, vía Wikimedia Commons (Ripley y BICE bajo CC BY-SA 4.0).`;
+  if(meta.bancos)$("foot").textContent=`Bancos revisados: ${meta.bancos.join(", ")}. Los beneficios pueden cambiar; pide el descuento antes de pagar y confírmalo en la app de tu banco. Logos: marcas de cada banco o emisor, vía Wikimedia Commons (Ripley y BICE bajo CC BY-SA 4.0).`;
 }
 document.addEventListener("change",e=>{
   if(e.target.id==="f-region"){st.region=e.target.value;st.city="";buildFilters()}
