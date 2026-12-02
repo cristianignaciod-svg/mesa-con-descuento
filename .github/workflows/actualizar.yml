@@ -8,7 +8,8 @@ on:
     - cron: "17 14 3,16 * *"
   workflow_dispatch:
   push:
-    branches: [prueba]
+    # prueba: pruebas sin tocar main · ejecutar: correr la actualización real a mano (publica en main)
+    branches: [prueba, ejecutar]
 
 permissions:
   contents: write
@@ -23,6 +24,8 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name == 'ejecutar' && 'main' || github.ref }}
 
       - name: Decidir si corre
         id: decidir
@@ -64,4 +67,5 @@ jobs:
           git add datos.json scraper/reporte.json index.html logos
           if [ "${GITHUB_REF_NAME}" = "prueba" ]; then git add -f scraper/crudo; fi
           git commit -m "Datos $(TZ=America/Santiago date +%F)" || { echo "Sin cambios"; exit 0; }
-          for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 10; done
+          DEST=$( [ "${GITHUB_REF_NAME}" = "ejecutar" ] && echo main || echo "${GITHUB_REF_NAME}" )
+          for i in 1 2 3; do git pull --rebase -q origin "$DEST" && git push origin "HEAD:$DEST" && break; sleep 10; done
