@@ -31,6 +31,9 @@ jobs:
         id: decidir
         run: |
           d=$(TZ=America/Santiago date +%d)
+          hoy=$(TZ=America/Santiago date +%F)
+          # Si ya hubo una actualización hoy (p. ej. corrida a mano porque el horario programado se atrasó), no repetir.
+          if [ "${{ github.event_name }}" = "schedule" ] && git log -1 --format=%s -- datos.json | grep -q "Datos $hoy"; then echo "seguir=0" >> "$GITHUB_OUTPUT"; exit 0; fi
           if [ "${{ github.event_name }}" = "schedule" ] && { [ "$d" = "03" ] || [ "$d" = "16" ]; }; then
             if grep -q "falló" scraper/reporte.json 2>/dev/null; then echo "seguir=1" >> "$GITHUB_OUTPUT"; else echo "seguir=0" >> "$GITHUB_OUTPUT"; fi
           else echo "seguir=1" >> "$GITHUB_OUTPUT"; fi
