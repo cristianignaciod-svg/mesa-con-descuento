@@ -1,49 +1,48 @@
 {
  "Banco de Chile": {
-  "antes": 410,
+  "antes": 373,
   "ahora": 405,
   "estado": "actualizado"
  },
  "BCI": {
-  "antes": 219,
+  "antes": 238,
   "ahora": 242,
   "estado": "actualizado"
  },
  "Santander": {
-  "antes": 190,
-  "ahora": 174,
+  "antes": 173,
+  "ahora": 185,
   "estado": "actualizado"
  },
  "Scotiabank": {
-  "antes": 138,
+  "antes": 151,
   "ahora": 155,
   "estado": "actualizado"
  },
  "Banco Falabella": {
-  "antes": 68,
-  "ahora": 64,
+  "antes": 64,
+  "ahora": 63,
   "estado": "actualizado"
  },
  "Security": {
-  "antes": 72,
+  "antes": 67,
   "ahora": 67,
   "estado": "actualizado"
  },
  "Ripley": {
-  "antes": 93,
-  "ahora": 106,
+  "antes": 105,
+  "ahora": 105,
   "estado": "actualizado"
  },
  "Itaú": {
-  "antes": 33,
+  "antes": 22,
   "ahora": 22,
   "estado": "actualizado"
  },
  "BICE": {
-  "antes": 109,
-  "nuevos": 0,
-  "conservados": 17,
-  "estado": "sin cambios (falló la revisión)"
+  "antes": 17,
+  "ahora": 97,
+  "estado": "actualizado"
  },
  "BancoEstado": {
   "antes": 68,
@@ -51,12 +50,12 @@
   "estado": "actualizado"
  },
  "Cencosud Scotiabank": {
-  "antes": 0,
+  "antes": 75,
   "ahora": 76,
   "estado": "actualizado"
  },
  "_total": {
-  "descuentos": 1375,
+  "descuentos": 1464,
   "ciudades": 85
  }
 }
