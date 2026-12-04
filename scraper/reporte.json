@@ -1,7 +1,7 @@
 {
  "Banco de Chile": {
   "antes": 373,
-  "ahora": 405,
+  "ahora": 403,
   "estado": "actualizado"
  },
  "BCI": {
@@ -10,18 +10,18 @@
   "estado": "actualizado"
  },
  "Santander": {
-  "antes": 173,
+  "antes": 184,
   "ahora": 185,
   "estado": "actualizado"
  },
  "Scotiabank": {
   "antes": 151,
-  "ahora": 155,
+  "ahora": 151,
   "estado": "actualizado"
  },
  "Banco Falabella": {
-  "antes": 64,
-  "ahora": 63,
+  "antes": 63,
+  "ahora": 65,
   "estado": "actualizado"
  },
  "Security": {
@@ -30,8 +30,8 @@
   "estado": "actualizado"
  },
  "Ripley": {
-  "antes": 105,
-  "ahora": 105,
+  "antes": 104,
+  "ahora": 107,
   "estado": "actualizado"
  },
  "Itaú": {
@@ -40,7 +40,7 @@
   "estado": "actualizado"
  },
  "BICE": {
-  "antes": 17,
+  "antes": 97,
   "ahora": 97,
   "estado": "actualizado"
  },
@@ -55,7 +55,7 @@
   "estado": "actualizado"
  },
  "_total": {
-  "descuentos": 1464,
+  "descuentos": 1462,
   "ciudades": 85
  }
 }
